@@ -3,7 +3,7 @@ const links = [
   ["/my-apothecary", "My Apothecary", "Open your personal inventory and purchase costs"],
   ["/apothecary-catalog", "Apothecary Catalog", "Browse the Apothecary Catalog"],
   ["/#leaves", "Tea Recipes", "See the Tea Recipes preview"],
-  ["/#calculus", "Soap Calculator", "See the Soap Calculator preview"]
+  ["/soap-calc", "Soap Calculator", "Work out lye, water and soap qualities for a formula"]
 ];
 
 for (const sidebar of document.querySelectorAll("[data-grimoire-sidebar]")) {

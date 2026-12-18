@@ -110,6 +110,10 @@ export function mountGrimoireChat(db) {
     try {
       const { data, error } = await db.functions.invoke("workspace-chat", { body: { message, history: history.map(({ role, content }) => ({ role, content: content.slice(0, 2000) })) } });
       if (request !== revision) return;
+      if (error?.context?.status === 429) {
+        status.textContent = "You have reached today's question limit for the Grimoire. Try again tomorrow.";
+        return;
+      }
       if (data?.status === "incomplete") {
         status.textContent = "The Grimoire could not finish its reply. Try asking a narrower question.";
         return;

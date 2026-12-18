@@ -19,6 +19,8 @@ GitHub holds the website and versioned SQL migrations. Cloudflare Pages deploys 
 - `index.html` — The Grimoire homepage
 - `apothecary-catalog.html` — Shared catalog and Inventory handoff
 - `my-apothecary.html` — My Apothecary (personal inventory)
+- `soap-calc.html` — Soap Calculator (lye, water and soap qualities)
+- `static/js/soap-math.js` — the one copy of the calculator math; tests in `tests/` (`node --test tests/soap-math.test.mjs`)
 - `static/` — Grimoire styles, fonts, and artwork
 - `supabase/migrations/` — Database schema changes
 

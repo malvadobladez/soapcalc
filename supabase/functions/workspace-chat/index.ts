@@ -40,6 +40,18 @@ Deno.serve(async (request: Request) => {
     ) : [];
     const key = Deno.env.get("OPENAI_API_KEY");
     if (!key) return json(503, { error: "openai_not_configured" });
+    const dailyLimit = Number(Deno.env.get("CHAT_DAILY_LIMIT") || 50);
+    const claim = await fetch(url + "/rest/v1/rpc/claim_chat_turn", {
+      method: "POST",
+      headers: { Authorization: auth, apikey: anon, "Content-Type": "application/json" },
+      body: JSON.stringify({ daily_limit: dailyLimit }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!claim.ok) {
+      console.warn("Chat usage claim failed", claim.status);
+      return json(503, { error: "usage_check_unavailable" });
+    }
+    if (await claim.json() !== true) return json(429, { error: "daily_limit_reached" });
     const result = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
       headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },

@@ -22,6 +22,8 @@ GitHub holds the website and versioned SQL migrations. Cloudflare Pages deploys 
 - `static/` — Grimoire styles, fonts, and artwork
 - `supabase/migrations/` — Database schema changes
 
+Ask the Grimoire allows each account 50 questions per UTC day by default. Set the `CHAT_DAILY_LIMIT` secret on the `workspace-chat` function to change it.
+
 ## Migration status
 
 The overview, Apothecary Catalog, and Inventory are deployed. The catalog was seeded from Brenda. Current QA covers signed-in Add and Edit, the Inventory handoff, stock and price saves, retire and restore, responsive layout, and account isolation. Full browser verification and remaining Brenda workflow parity are in progress.
